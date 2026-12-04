@@ -1,69 +1,69 @@
 {
-  "generated_at": "2026-12-04T18:45:44.353389Z",
-  "health": "ok",
+  "generated_at": "2026-12-04T19:21:13.340890Z",
+  "health": "degraded",
   "analytics": {
-    "severity_key": "stable",
-    "severity_score": 0,
-    "source_ok_count": 3,
+    "severity_key": "degraded",
+    "severity_score": 5,
+    "source_ok_count": 2,
     "source_total_count": 3,
     "model_version": "openai-1.2",
     "scoring_profile": "official_first_v1",
     "score_breakdown": {
       "reports": 0.0,
-      "incidents": 1.455,
-      "source_health": 0.0,
+      "incidents": 5.5,
+      "source_health": 0.35,
       "corroboration_bonus": 0.0,
-      "support_score": 0.243,
-      "profile_adjustment": 0.0
+      "support_score": 0.434,
+      "profile_adjustment": 2.5
     },
     "signal_metrics": {
-      "reports_24h": 116,
-      "recent_incidents_6h": 0,
-      "recent_incidents_24h": 0,
+      "reports_24h": 18,
+      "recent_incidents_6h": 2,
+      "recent_incidents_24h": 2,
       "cross_source": {
-        "report_score": 0.0,
+        "report_score": 0.191,
         "news_score": 0.243,
         "social_score": 0.0,
-        "combined_score": 0.243,
+        "combined_score": 0.434,
         "report_hits_24h": 0
       }
     },
     "safeguards": {
       "operational_dampening": true,
       "cross_source_guard": true,
-      "low_volume_guard": true,
+      "low_volume_guard": false,
       "major_cap_applied": false,
       "false_positive_cap_applied": false,
       "recency_decay": true,
-      "official_operational_cap_applied": true,
-      "official_active_incident_floor_applied": false,
+      "official_operational_cap_applied": false,
+      "official_active_incident_floor_applied": true,
       "profile_unrecognized": false
     },
     "source_conflict": {
-      "has_conflict": false,
-      "level": "none",
-      "reason": "aligned",
+      "has_conflict": true,
+      "level": "medium",
+      "reason": "official_operational_vs_aggregate_issue",
       "official_status": "operational",
-      "derived_severity": "stable",
-      "source_ok": 3,
+      "derived_severity": "degraded",
+      "source_ok": 2,
       "source_total": 3,
-      "summary": "Official and aggregate status signals are aligned."
+      "summary": "Official status is operational while aggregate signals indicate active issues."
     }
   },
   "regions": {
     "eu": {
-      "severity_key": "stable",
-      "severity_score": 0,
+      "severity_key": "degraded",
+      "severity_score": 5,
       "report_weight": 0.333
     },
     "na": {
-      "severity_key": "stable",
-      "severity_score": 0,
+      "severity_key": "degraded",
+      "severity_score": 5,
       "report_weight": 0.333
     },
     "apac": {
-      "severity_key": "stable",
-      "severity_score": 0,
+      "severity_key": "degraded",
+      "severity_score": 5,
       "report_weight": 0.333
     }
   },
@@ -73,10 +73,18 @@
       {
         "title": "OpenAI Statuspage API: All Systems Operational",
         "url": "https://status.openai.com/",
-        "published_at": "2026-12-04T18:45:43.618734Z",
+        "published_at": "2026-12-04T19:21:12.667338Z",
         "source": "OpenAI Statuspage API",
         "channel": "official-status-page",
         "meta": "Indicator: none"
+      },
+      {
+        "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+        "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1#01M917EE0YGKQNDTZCEV2DZCXE",
+        "published_at": "2026-12-04T19:10:39Z",
+        "source": "OpenAI Statuspage API",
+        "channel": "official-status-page",
+        "meta": "Investigating / None / Investigating / We’re investigating intermittent errors when starting or resuming Codex Cloud tasks."
       },
       {
         "title": "Elevated errors with ChatGPT conversations",
@@ -141,26 +149,44 @@
         "source": "OpenAI Statuspage API",
         "channel": "official-status-page",
         "meta": "Monitoring / Minor / Resolved / We’ve applied a mitigation and are monitoring the affected services to confirm recovery."
-      },
-      {
-        "title": "Elevated errors with ChatGPT conversations and Codex thread creation and resumption",
-        "url": "https://status.openai.com/incidents/01M8S0Z6V5Y4DN225ZCHTWNE3Z#01M8S27K4ZCABZ2WP1EJXS0H63",
-        "published_at": "2026-12-01T15:05:36Z",
-        "source": "OpenAI Statuspage API",
-        "channel": "official-status-page",
-        "meta": "Identified / Minor / Resolved / Users are experiencing errors starting and continuing ChatGPT conversations across plans, as well as creating and resuming Codex threads. We are working to mitigate the issue. We are working on implementing a mitigation."
       }
     ],
-    "last_statement_at": "2026-12-04T18:45:43.618734Z"
+    "last_statement_at": "2026-12-04T19:21:12.667338Z"
   },
   "outage": {
     "source": "StatusGator",
     "source_type": "Downdetector-like",
     "url": "https://status.openai.com/",
-    "summary": "OpenAI Statuspage reports All Systems Operational. No active incidents are listed.",
+    "summary": "OpenAI Statuspage reports an active incident: Intermittent errors starting and resuming Codex Cloud tasks.",
     "current_status": "operational",
-    "reports_24h": 116,
+    "reports_24h": 18,
     "incidents": [
+      {
+        "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+        "started_at": "2026-12-04T19:13:21Z",
+        "duration": "",
+        "acknowledgement": "Yes"
+      },
+      {
+        "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+        "started_at": "2026-12-04T19:10:39Z",
+        "duration": "10m ongoing",
+        "acknowledgement": "None / Investigating",
+        "source": "OpenAI Statuspage API",
+        "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1"
+      },
+      {
+        "title": "App not loading or experiencing connectivity issues.",
+        "started_at": "2026-12-03T17:17:00Z",
+        "duration": "27m",
+        "acknowledgement": "No"
+      },
+      {
+        "title": "Service unavailable or slow to respond.",
+        "started_at": "2026-12-02T14:22:02Z",
+        "duration": "3h 28m",
+        "acknowledgement": "No"
+      },
       {
         "title": "Elevated errors with ChatGPT conversations",
         "started_at": "2026-12-02T00:23:28Z",
@@ -188,34 +214,6 @@
         "acknowledgement": "Minor / Resolved",
         "source": "OpenAI Statuspage API",
         "url": "https://status.openai.com/incidents/01M8SCPQM8AA90GBT7FDYV7M0Q"
-      },
-      {
-        "title": "Service unavailable or slow responses and conversations not loading",
-        "started_at": "2026-12-01T14:45:00Z",
-        "duration": "1h 43m",
-        "acknowledgement": "Yes, 4m delay"
-      },
-      {
-        "title": "Elevated errors with ChatGPT conversations and Codex thread creation and resumption",
-        "started_at": "2026-12-01T14:43:33Z",
-        "duration": "34m",
-        "acknowledgement": "Minor / Resolved",
-        "source": "OpenAI Statuspage API",
-        "url": "https://status.openai.com/incidents/01M8S0Z6V5Y4DN225ZCHTWNE3Z"
-      },
-      {
-        "title": "Errors viewing API usage",
-        "started_at": "2026-12-01T05:38:29Z",
-        "duration": "45m",
-        "acknowledgement": "Yes"
-      },
-      {
-        "title": "Errors viewing API usage",
-        "started_at": "2026-12-01T05:34:13Z",
-        "duration": "45m",
-        "acknowledgement": "None / Resolved",
-        "source": "OpenAI Statuspage API",
-        "url": "https://status.openai.com/incidents/01M8R1HB3Z8JBC95KCZCD4DBJA"
       }
     ],
     "top_reported_issues": [],
@@ -226,313 +224,6 @@
     },
     "service_health_24h": [],
     "service_health_24h_meta": null,
-    "reports_24h_origin": "IsDown",
-    "user_reports_24h": [
-      {
-        "label": "19:00",
-        "count": 3
-      },
-      {
-        "label": "19:20",
-        "count": 1
-      },
-      {
-        "label": "19:40",
-        "count": 3
-      },
-      {
-        "label": "20:00",
-        "count": 4
-      },
-      {
-        "label": "20:20",
-        "count": 1
-      },
-      {
-        "label": "20:40",
-        "count": 3
-      },
-      {
-        "label": "21:00",
-        "count": 0
-      },
-      {
-        "label": "21:20",
-        "count": 2
-      },
-      {
-        "label": "21:40",
-        "count": 0
-      },
-      {
-        "label": "22:00",
-        "count": 1
-      },
-      {
-        "label": "22:20",
-        "count": 3
-      },
-      {
-        "label": "22:40",
-        "count": 1
-      },
-      {
-        "label": "23:00",
-        "count": 2
-      },
-      {
-        "label": "23:20",
-        "count": 0
-      },
-      {
-        "label": "23:40",
-        "count": 2
-      },
-      {
-        "label": "00:00",
-        "count": 2
-      },
-      {
-        "label": "00:20",
-        "count": 0
-      },
-      {
-        "label": "00:40",
-        "count": 2
-      },
-      {
-        "label": "01:00",
-        "count": 3
-      },
-      {
-        "label": "01:20",
-        "count": 1
-      },
-      {
-        "label": "01:40",
-        "count": 3
-      },
-      {
-        "label": "02:00",
-        "count": 0
-      },
-      {
-        "label": "02:20",
-        "count": 2
-      },
-      {
-        "label": "02:40",
-        "count": 0
-      },
-      {
-        "label": "03:00",
-        "count": 1
-      },
-      {
-        "label": "03:20",
-        "count": 3
-      },
-      {
-        "label": "03:40",
-        "count": 1
-      },
-      {
-        "label": "04:00",
-        "count": 2
-      },
-      {
-        "label": "04:20",
-        "count": 0
-      },
-      {
-        "label": "04:40",
-        "count": 2
-      },
-      {
-        "label": "05:00",
-        "count": 3
-      },
-      {
-        "label": "05:20",
-        "count": 1
-      },
-      {
-        "label": "05:40",
-        "count": 3
-      },
-      {
-        "label": "06:00",
-        "count": 0
-      },
-      {
-        "label": "06:20",
-        "count": 2
-      },
-      {
-        "label": "06:40",
-        "count": 0
-      },
-      {
-        "label": "07:00",
-        "count": 1
-      },
-      {
-        "label": "07:20",
-        "count": 3
-      },
-      {
-        "label": "07:40",
-        "count": 1
-      },
-      {
-        "label": "08:00",
-        "count": 2
-      },
-      {
-        "label": "08:20",
-        "count": 0
-      },
-      {
-        "label": "08:40",
-        "count": 2
-      },
-      {
-        "label": "09:00",
-        "count": 3
-      },
-      {
-        "label": "09:20",
-        "count": 1
-      },
-      {
-        "label": "09:40",
-        "count": 3
-      },
-      {
-        "label": "10:00",
-        "count": 3
-      },
-      {
-        "label": "10:20",
-        "count": 1
-      },
-      {
-        "label": "10:40",
-        "count": 3
-      },
-      {
-        "label": "11:00",
-        "count": 0
-      },
-      {
-        "label": "11:20",
-        "count": 2
-      },
-      {
-        "label": "11:40",
-        "count": 0
-      },
-      {
-        "label": "12:00",
-        "count": 1
-      },
-      {
-        "label": "12:20",
-        "count": 3
-      },
-      {
-        "label": "12:40",
-        "count": 1
-      },
-      {
-        "label": "13:00",
-        "count": 2
-      },
-      {
-        "label": "13:20",
-        "count": 0
-      },
-      {
-        "label": "13:40",
-        "count": 2
-      },
-      {
-        "label": "14:00",
-        "count": 3
-      },
-      {
-        "label": "14:20",
-        "count": 1
-      },
-      {
-        "label": "14:40",
-        "count": 3
-      },
-      {
-        "label": "15:00",
-        "count": 0
-      },
-      {
-        "label": "15:20",
-        "count": 2
-      },
-      {
-        "label": "15:40",
-        "count": 0
-      },
-      {
-        "label": "16:00",
-        "count": 1
-      },
-      {
-        "label": "16:20",
-        "count": 3
-      },
-      {
-        "label": "16:40",
-        "count": 1
-      },
-      {
-        "label": "17:00",
-        "count": 2
-      },
-      {
-        "label": "17:20",
-        "count": 0
-      },
-      {
-        "label": "17:40",
-        "count": 2
-      },
-      {
-        "label": "18:00",
-        "count": 3
-      },
-      {
-        "label": "18:20",
-        "count": 1
-      },
-      {
-        "label": "18:40",
-        "count": 3
-      }
-    ],
-    "user_reports_24h_meta": {
-      "source": "IsDown",
-      "kind": "user-reports-chart",
-      "window_hours": 24,
-      "sample_count": 72,
-      "interval_minutes": 20,
-      "last_reviewed_at": "2026-12-04T12:45:43-06:00"
-    },
-    "secondary_sources": [
-      {
-        "source": "IsDown",
-        "available": true,
-        "reports_24h": 116,
-        "last_reviewed_at": "2026-12-04T12:45:43-06:00"
-      }
-    ],
     "current_status_origin": "OpenAI Statuspage API",
     "summary_origin": "OpenAI Statuspage API",
     "components": [
@@ -800,6 +491,34 @@
   },
   "reports": [
     {
+      "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+      "url": "https://status.openai.com/#2026-12-04T19:13:21Z",
+      "published_at": "2026-12-04T19:13:21Z",
+      "source": "StatusGator",
+      "meta": "Yes"
+    },
+    {
+      "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+      "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1",
+      "published_at": "2026-12-04T19:10:39Z",
+      "source": "OpenAI Statuspage API",
+      "meta": "None / Investigating"
+    },
+    {
+      "title": "App not loading or experiencing connectivity issues.",
+      "url": "https://status.openai.com/#2026-12-03T17:17:00Z",
+      "published_at": "2026-12-03T17:17:00Z",
+      "source": "StatusGator",
+      "meta": "No"
+    },
+    {
+      "title": "Service unavailable or slow to respond.",
+      "url": "https://status.openai.com/#2026-12-02T14:22:02Z",
+      "published_at": "2026-12-02T14:22:02Z",
+      "source": "StatusGator",
+      "meta": "No"
+    },
+    {
       "title": "Elevated errors with ChatGPT conversations",
       "url": "https://status.openai.com/#2026-12-02T00:23:28Z",
       "published_at": "2026-12-02T00:23:28Z",
@@ -826,34 +545,6 @@
       "published_at": "2026-12-01T18:08:38Z",
       "source": "OpenAI Statuspage API",
       "meta": "Minor / Resolved"
-    },
-    {
-      "title": "Service unavailable or slow responses and conversations not loading",
-      "url": "https://status.openai.com/#2026-12-01T14:45:00Z",
-      "published_at": "2026-12-01T14:45:00Z",
-      "source": "StatusGator",
-      "meta": "Yes, 4m delay"
-    },
-    {
-      "title": "Elevated errors with ChatGPT conversations and Codex thread creation and resumption",
-      "url": "https://status.openai.com/incidents/01M8S0Z6V5Y4DN225ZCHTWNE3Z",
-      "published_at": "2026-12-01T14:43:33Z",
-      "source": "OpenAI Statuspage API",
-      "meta": "Minor / Resolved"
-    },
-    {
-      "title": "Errors viewing API usage",
-      "url": "https://status.openai.com/#2026-12-01T05:38:29Z",
-      "published_at": "2026-12-01T05:38:29Z",
-      "source": "StatusGator",
-      "meta": "Yes"
-    },
-    {
-      "title": "Errors viewing API usage",
-      "url": "https://status.openai.com/incidents/01M8R1HB3Z8JBC95KCZCD4DBJA",
-      "published_at": "2026-12-01T05:34:13Z",
-      "source": "OpenAI Statuspage API",
-      "meta": "None / Resolved"
     }
   ],
   "known_resources": [
@@ -862,45 +553,53 @@
       "url": "https://status.openai.com/",
       "source": "Official",
       "meta": "Statuspage",
-      "published_at": "2026-12-04T18:45:44.353389Z"
+      "published_at": "2026-12-04T19:21:13.340890Z"
     },
     {
       "title": "OpenAI Status API (Statuspage v2)",
       "url": "https://status.openai.com/api/v2/status.json",
       "source": "Official",
       "meta": "JSON endpoint",
-      "published_at": "2026-12-04T18:45:44.353389Z"
+      "published_at": "2026-12-04T19:21:13.340890Z"
     },
     {
       "title": "OpenAI Status history RSS",
       "url": "https://status.openai.com/history.rss",
       "source": "Official",
       "meta": "RSS feed",
-      "published_at": "2026-12-04T18:45:44.353389Z"
+      "published_at": "2026-12-04T19:21:13.340890Z"
     },
     {
       "title": "Statuspage API overview (Atlassian)",
       "url": "https://support.atlassian.com/statuspage/docs/what-are-the-different-apis-under-statuspage/",
       "source": "Official",
       "meta": "Statuspage docs",
-      "published_at": "2026-12-04T18:45:44.353389Z"
+      "published_at": "2026-12-04T19:21:13.340890Z"
     },
     {
       "title": "OpenAI Help Center",
       "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support",
       "source": "Official",
       "meta": "Support",
-      "published_at": "2026-12-04T18:45:44.353389Z"
+      "published_at": "2026-12-04T19:21:13.340890Z"
     }
   ],
   "news": [
     {
       "title": "OpenAI Statuspage API: All Systems Operational",
       "url": "https://status.openai.com/",
-      "published_at": "2026-12-04T18:45:43.618734Z",
+      "published_at": "2026-12-04T19:21:12.667338Z",
       "source": "OpenAI Statuspage API",
       "channel": "official-status-page",
       "meta": "Indicator: none"
+    },
+    {
+      "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+      "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1#01M917EE0YGKQNDTZCEV2DZCXE",
+      "published_at": "2026-12-04T19:10:39Z",
+      "source": "OpenAI Statuspage API",
+      "channel": "official-status-page",
+      "meta": "Investigating / None / Investigating / We’re investigating intermittent errors when starting or resuming Codex Cloud tasks."
     },
     {
       "title": "Elevated errors with ChatGPT conversations",
@@ -949,14 +648,6 @@
       "source": "OpenAI Statuspage API",
       "channel": "official-status-page",
       "meta": "Investigating / Minor / Resolved / We’re investigating a potential issue for Chat and Dots. Some users are seeing degraded performance. We’ll share an update when we know more."
-    },
-    {
-      "title": "Elevated errors with ChatGPT conversations and Codex thread creation and resumption",
-      "url": "https://status.openai.com/incidents/01M8S0Z6V5Y4DN225ZCHTWNE3Z#01M8S2YDCC9V58FGWFBZ9VMFME",
-      "published_at": "2026-12-01T15:18:04Z",
-      "source": "OpenAI Statuspage API",
-      "channel": "official-status-page",
-      "meta": "Resolved / Minor / Resolved / All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience."
     }
   ],
   "social": [],
@@ -972,11 +663,11 @@
       "ok": true,
       "error": null,
       "item_count": 8,
-      "last_item_at": "2026-12-04T18:45:42.495495Z",
+      "last_item_at": "2026-12-04T19:21:12.613104Z",
       "freshness": "fresh",
       "age_minutes": 0,
-      "duration_ms": 773,
-      "fetched_at": "2026-12-04T18:45:42.495522Z",
+      "duration_ms": 169,
+      "fetched_at": "2026-12-04T19:21:12.613132Z",
       "cache_hit": false
     },
     {
@@ -987,14 +678,14 @@
       "role": "provider",
       "criticality": "supporting",
       "used_for_scoring": true,
-      "ok": true,
-      "error": null,
-      "item_count": 72,
-      "last_item_at": "2026-12-04T12:45:43-06:00",
-      "freshness": "fresh",
-      "age_minutes": 0,
-      "duration_ms": 1122,
-      "fetched_at": "2026-12-04T18:45:43.618479Z",
+      "ok": false,
+      "error": "403 Client Error: Forbidden for url: https://isdown.app/status/chatgpt",
+      "item_count": 0,
+      "last_item_at": null,
+      "freshness": "unknown",
+      "age_minutes": null,
+      "duration_ms": 53,
+      "fetched_at": "2026-12-04T19:21:12.666493Z",
       "cache_hit": false
     },
     {
@@ -1008,40 +699,43 @@
       "ok": true,
       "error": null,
       "item_count": 24,
-      "last_item_at": "2026-12-04T18:45:43.618734Z",
+      "last_item_at": "2026-12-04T19:21:12.667338Z",
       "freshness": "fresh",
       "age_minutes": 0,
-      "duration_ms": 733,
-      "fetched_at": "2026-12-04T18:45:44.351988Z",
+      "duration_ms": 672,
+      "fetched_at": "2026-12-04T19:21:13.339814Z",
       "cache_hit": false
     }
   ],
   "source_transparency": {
     "schema_version": 1,
-    "generated_at": "2026-12-04T18:45:44.353389Z",
+    "generated_at": "2026-12-04T19:21:13.340890Z",
     "overview": {
-      "confidence_score": 100.0,
+      "confidence_score": 87.2,
       "confidence_tier": "high",
-      "source_ok": 3,
+      "source_ok": 2,
       "source_total": 3,
       "required_ok": 1,
       "required_total": 1,
       "required_met": true,
-      "scoring_ok": 3,
+      "scoring_ok": 2,
       "scoring_total": 3,
       "scoring_met": true,
-      "degraded_reasons": [],
+      "degraded_reasons": [
+        "partial_source_failure",
+        "stale_source_data"
+      ],
       "ratios": {
         "required_ratio": 1.0,
-        "scoring_ratio": 1.0,
-        "recent_success_ratio": 1.0,
-        "freshness_ratio": 1.0
+        "scoring_ratio": 0.667,
+        "recent_success_ratio": 0.944,
+        "freshness_ratio": 0.667
       }
     },
     "decision": {
-      "health": "ok",
-      "severity_key": "stable",
-      "explanation": "All configured sources are healthy and recently refreshed."
+      "health": "degraded",
+      "severity_key": "degraded",
+      "explanation": "Reliability constraints detected: partial source failure, stale source data."
     },
     "sources": [
       {
@@ -1055,30 +749,30 @@
         "latest": {
           "ok": true,
           "freshness": "fresh",
-          "duration_ms": 773,
+          "duration_ms": 169,
           "cache_hit": false,
-          "at": "2026-12-04T18:45:41Z"
+          "at": "2026-12-04T19:21:12Z"
         },
         "metrics_24h": {
-          "runs": 5,
-          "ok": 5,
+          "runs": 6,
+          "ok": 6,
           "stale": 0,
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 427.0
+          "avg_duration_ms": 384.0
         },
         "metrics_7d": {
-          "runs": 28,
-          "ok": 28,
+          "runs": 29,
+          "ok": 29,
           "stale": 0,
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 384.8
+          "avg_duration_ms": 377.3
         },
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-04T18:45:41Z",
+        "last_success_at": "2026-12-04T19:21:12Z",
         "last_failure_at": null
       },
       {
@@ -1090,33 +784,33 @@
         "criticality": "supporting",
         "used_for_scoring": true,
         "latest": {
-          "ok": true,
-          "freshness": "fresh",
-          "duration_ms": 1122,
+          "ok": false,
+          "freshness": "unknown",
+          "duration_ms": 53,
           "cache_hit": false,
-          "at": "2026-12-04T18:45:41Z"
+          "at": "2026-12-04T19:21:12Z"
         },
         "metrics_24h": {
-          "runs": 5,
+          "runs": 6,
           "ok": 5,
-          "stale": 0,
-          "success_rate": 100.0,
-          "stale_rate": 0.0,
+          "stale": 1,
+          "success_rate": 83.3,
+          "stale_rate": 16.7,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 1106.6
+          "avg_duration_ms": 931.0
         },
         "metrics_7d": {
-          "runs": 28,
+          "runs": 29,
           "ok": 28,
-          "stale": 0,
-          "success_rate": 100.0,
-          "stale_rate": 0.0,
+          "stale": 1,
+          "success_rate": 96.6,
+          "stale_rate": 3.4,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 1174.5
+          "avg_duration_ms": 1135.8
         },
-        "consecutive_failures": 0,
+        "consecutive_failures": 1,
         "last_success_at": "2026-12-04T18:45:41Z",
-        "last_failure_at": null
+        "last_failure_at": "2026-12-04T19:21:12Z"
       },
       {
         "source_id": "openai-statuspage-api",
@@ -1129,49 +823,148 @@
         "latest": {
           "ok": true,
           "freshness": "fresh",
-          "duration_ms": 733,
+          "duration_ms": 672,
           "cache_hit": false,
-          "at": "2026-12-04T18:45:41Z"
+          "at": "2026-12-04T19:21:12Z"
         },
         "metrics_24h": {
-          "runs": 5,
-          "ok": 5,
+          "runs": 6,
+          "ok": 6,
           "stale": 0,
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 658.2
+          "avg_duration_ms": 660.5
         },
         "metrics_7d": {
-          "runs": 28,
-          "ok": 28,
+          "runs": 29,
+          "ok": 29,
           "stale": 0,
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 668.9
+          "avg_duration_ms": 669.0
         },
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-04T18:45:41Z",
+        "last_success_at": "2026-12-04T19:21:12Z",
         "last_failure_at": null
       }
     ]
   },
   "changes": {
-    "generated_at": "2026-12-04T18:45:44.353389Z",
+    "generated_at": "2026-12-04T19:21:13.340890Z",
     "incidents": {
-      "new": [],
+      "new": [
+        {
+          "id": "53314590960a669d",
+          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+          "started_at": "2026-12-04T19:13:21Z",
+          "duration": "",
+          "acknowledgement": "Yes",
+          "url": "https://status.openai.com/"
+        },
+        {
+          "id": "37c32e9c105ea553",
+          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+          "started_at": "2026-12-04T19:10:39Z",
+          "duration": "10m ongoing",
+          "acknowledgement": "None / Investigating",
+          "url": "https://status.openai.com/"
+        },
+        {
+          "id": "66f5793e710be279",
+          "title": "App not loading or experiencing connectivity issues.",
+          "started_at": "2026-12-03T17:17:00Z",
+          "duration": "27m",
+          "acknowledgement": "No",
+          "url": "https://status.openai.com/"
+        },
+        {
+          "id": "d4c7b6eebdf3165a",
+          "title": "Service unavailable or slow to respond.",
+          "started_at": "2026-12-02T14:22:02Z",
+          "duration": "3h 28m",
+          "acknowledgement": "No",
+          "url": "https://status.openai.com/"
+        }
+      ],
       "updated": [],
-      "resolved": []
+      "resolved": [
+        {
+          "id": "4c0581a83fd953a9",
+          "title": "Service unavailable or slow responses and conversations not loading",
+          "started_at": "2026-12-01T14:45:00Z",
+          "duration": "1h 43m",
+          "acknowledgement": "Yes, 4m delay",
+          "url": "https://status.openai.com/"
+        },
+        {
+          "id": "fc5f45413312d32e",
+          "title": "Elevated errors with ChatGPT conversations and Codex thread creation and resumption",
+          "started_at": "2026-12-01T14:43:33Z",
+          "duration": "34m",
+          "acknowledgement": "Minor / Resolved",
+          "url": "https://status.openai.com/"
+        },
+        {
+          "id": "2abfa02e4da0cbf6",
+          "title": "Errors viewing API usage",
+          "started_at": "2026-12-01T05:38:29Z",
+          "duration": "45m",
+          "acknowledgement": "Yes",
+          "url": "https://status.openai.com/"
+        },
+        {
+          "id": "c32490f55f6afd21",
+          "title": "Errors viewing API usage",
+          "started_at": "2026-12-01T05:34:13Z",
+          "duration": "45m",
+          "acknowledgement": "None / Resolved",
+          "url": "https://status.openai.com/"
+        }
+      ]
     },
     "reports": {
-      "new": []
+      "new": [
+        {
+          "id": "bd3d285c91b8b63c",
+          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+          "url": "https://status.openai.com/#2026-12-04T19:13:21Z",
+          "published_at": "2026-12-04T19:13:21Z",
+          "source": "StatusGator",
+          "meta": "Yes"
+        },
+        {
+          "id": "d61fc015e2fe2c59",
+          "title": "Intermittent errors starting and resuming Codex Cloud tasks",
+          "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1",
+          "published_at": "2026-12-04T19:10:39Z",
+          "source": "OpenAI Statuspage API",
+          "meta": "None / Investigating"
+        },
+        {
+          "id": "f34cdb7fd4ff3d44",
+          "title": "App not loading or experiencing connectivity issues.",
+          "url": "https://status.openai.com/#2026-12-03T17:17:00Z",
+          "published_at": "2026-12-03T17:17:00Z",
+          "source": "StatusGator",
+          "meta": "No"
+        },
+        {
+          "id": "10c745a0dd39b25c",
+          "title": "Service unavailable or slow to respond.",
+          "url": "https://status.openai.com/#2026-12-02T14:22:02Z",
+          "published_at": "2026-12-02T14:22:02Z",
+          "source": "StatusGator",
+          "meta": "No"
+        }
+      ]
     },
     "summary": {
-      "new_incidents": 0,
+      "new_incidents": 4,
       "updated_incidents": 0,
-      "resolved_incidents": 0,
-      "new_reports": 0
+      "resolved_incidents": 4,
+      "new_reports": 4
     }
   }
 }
