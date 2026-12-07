@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-07T03:52:28.873691Z",
+  "generated_at": "2026-12-07T07:48:23.821555Z",
   "health": "ok",
   "analytics": {
-    "severity_key": "stable",
-    "severity_score": 0,
+    "severity_key": "major",
+    "severity_score": 8,
     "source_ok_count": 3,
     "source_total_count": 3,
     "model_version": "claude-1.0",
     "scoring_profile": "official_first_v1",
     "score_breakdown": {
       "reports": 0.0,
-      "incidents": 1.0,
+      "incidents": 5.2,
       "source_health": 0.0,
       "corroboration_bonus": 0.0,
       "support_score": 0.0,
-      "profile_adjustment": 0.0
+      "profile_adjustment": 3.35
     },
     "signal_metrics": {
       "reports_24h": 106,
-      "recent_incidents_6h": 0,
-      "recent_incidents_24h": 0,
+      "recent_incidents_6h": 2,
+      "recent_incidents_24h": 2,
       "cross_source": {
         "report_score": 0.0,
         "news_score": 0.0,
@@ -29,22 +29,22 @@
       }
     },
     "safeguards": {
-      "operational_dampening": true,
+      "operational_dampening": false,
       "cross_source_guard": true,
-      "low_volume_guard": true,
+      "low_volume_guard": false,
       "major_cap_applied": false,
       "false_positive_cap_applied": false,
       "recency_decay": true,
-      "official_operational_cap_applied": true,
-      "official_active_incident_floor_applied": false,
+      "official_operational_cap_applied": false,
+      "official_active_incident_floor_applied": true,
       "profile_unrecognized": false
     },
     "source_conflict": {
       "has_conflict": false,
       "level": "none",
       "reason": "aligned",
-      "official_status": "operational",
-      "derived_severity": "stable",
+      "official_status": "major outage",
+      "derived_severity": "major",
       "source_ok": 3,
       "source_total": 3,
       "summary": "Official and aggregate status signals are aligned."
@@ -52,31 +52,39 @@
   },
   "regions": {
     "eu": {
-      "severity_key": "stable",
-      "severity_score": 0,
+      "severity_key": "major",
+      "severity_score": 8,
       "report_weight": 0.333
     },
     "na": {
-      "severity_key": "stable",
-      "severity_score": 0,
+      "severity_key": "major",
+      "severity_score": 8,
       "report_weight": 0.333
     },
     "apac": {
-      "severity_key": "stable",
-      "severity_score": 0,
+      "severity_key": "major",
+      "severity_score": 8,
       "report_weight": 0.333
     }
   },
   "official": {
-    "summary": "Claude Statuspage API: All Systems Operational",
+    "summary": "Claude Statuspage API: Partial System Outage",
     "updates": [
       {
-        "title": "Claude Statuspage API: All Systems Operational",
+        "title": "Claude Statuspage API: Partial System Outage",
         "url": "https://status.anthropic.com/",
-        "published_at": "2026-12-07T03:52:28.423088Z",
+        "published_at": "2026-12-07T07:48:23.429341Z",
         "source": "Claude Statuspage API",
         "channel": "official-status-page",
-        "meta": "Indicator: none"
+        "meta": "Indicator: major"
+      },
+      {
+        "title": "Elevated errors for multiple models",
+        "url": "https://status.anthropic.com/incidents/ghh37vs48662#qqskrnf86570",
+        "published_at": "2026-12-07T07:30:16.260Z",
+        "source": "Claude Statuspage API",
+        "channel": "official-status-page",
+        "meta": "Investigating / Critical / Investigating / We are currently investigating this issue."
       },
       {
         "title": "Delays in the arrival of purchased Claude credits",
@@ -141,26 +149,32 @@
         "source": "Claude Statuspage API",
         "channel": "official-status-page",
         "meta": "Identified / Major / Resolved / We are investigating elevated errors on requests to Claude Fable 5.2. We will provide an update as soon as possible."
-      },
-      {
-        "title": "Claude for Microsoft 365 add-in missing for some users",
-        "url": "https://status.anthropic.com/incidents/3vbyqgnswwxq#nkf17x170x9n",
-        "published_at": "2026-11-25T20:21:12.137Z",
-        "source": "Claude Statuspage API",
-        "channel": "official-status-page",
-        "meta": "Identified / Major / Resolved / We have identified an issue with an upstream provider that is causing the Claude add-in to disappear from Excel, Word, and PowerPoint on Mac for users signed in to Microsoft Office with a personal Microsoft account. We are in contact with t"
       }
     ],
-    "last_statement_at": "2026-12-07T03:52:28.423088Z"
+    "last_statement_at": "2026-12-07T07:48:23.429341Z"
   },
   "outage": {
     "source": "StatusGator",
     "source_type": "Downdetector-like",
     "url": "https://status.anthropic.com/",
-    "summary": "Claude Statuspage reports All Systems Operational. No active incidents are listed.",
-    "current_status": "operational",
+    "summary": "Claude Statuspage reports an active incident: Elevated errors for multiple models.",
+    "current_status": "major outage",
     "reports_24h": 106,
     "incidents": [
+      {
+        "title": "Elevated errors for multiple models",
+        "started_at": "2026-12-07T07:33:53Z",
+        "duration": "",
+        "acknowledgement": "Yes"
+      },
+      {
+        "title": "Elevated errors for multiple models",
+        "started_at": "2026-12-07T07:30:15.950Z",
+        "duration": "18m ongoing",
+        "acknowledgement": "Critical / Investigating",
+        "source": "Claude Statuspage API",
+        "url": "https://status.anthropic.com/incidents/ghh37vs48662"
+      },
       {
         "title": "Degraded performance on claude.ai and platform.claude.com",
         "started_at": "2026-12-02T03:59:07Z",
@@ -204,80 +218,35 @@
         "acknowledgement": "Major / Resolved",
         "source": "Claude Statuspage API",
         "url": "https://status.anthropic.com/incidents/fbvlx4wx4zx5"
-      },
-      {
-        "title": "Claude for Microsoft 365 add-in missing for some users",
-        "started_at": "2026-11-24T00:13:48Z",
-        "duration": "6d 20h 35m",
-        "acknowledgement": "Yes"
-      },
-      {
-        "title": "Claude for Microsoft 365 add-in missing for some users",
-        "started_at": "2026-11-24T00:10:40.018Z",
-        "duration": "6d 20h 34m",
-        "acknowledgement": "Major / Resolved",
-        "source": "Claude Statuspage API",
-        "url": "https://status.anthropic.com/incidents/3vbyqgnswwxq"
       }
     ],
-    "top_reported_issues": [],
+    "top_reported_issues": [
+      {
+        "label": "claude.ai",
+        "count": 1
+      },
+      {
+        "label": "Claude API (api.anthropic.com)",
+        "count": 1
+      },
+      {
+        "label": "Claude Code",
+        "count": 1
+      },
+      {
+        "label": "Claude Cowork",
+        "count": 1
+      }
+    ],
     "top_reported_issues_meta": {
       "source": "Claude Statuspage API",
       "kind": "degraded-components",
-      "mode": "none"
+      "mode": "active"
     },
     "service_health_24h": [],
     "service_health_24h_meta": null,
     "reports_24h_origin": "IsDown",
     "user_reports_24h": [
-      {
-        "label": "04:00",
-        "count": 0
-      },
-      {
-        "label": "04:20",
-        "count": 2
-      },
-      {
-        "label": "04:40",
-        "count": 0
-      },
-      {
-        "label": "05:00",
-        "count": 1
-      },
-      {
-        "label": "05:20",
-        "count": 3
-      },
-      {
-        "label": "05:40",
-        "count": 1
-      },
-      {
-        "label": "06:00",
-        "count": 2
-      },
-      {
-        "label": "06:20",
-        "count": 0
-      },
-      {
-        "label": "06:40",
-        "count": 2
-      },
-      {
-        "label": "07:00",
-        "count": 3
-      },
-      {
-        "label": "07:20",
-        "count": 1
-      },
-      {
-        "label": "07:40",
-        "count": 3
-      },
       {
         "label": "08:00",
         "count": 0
@@ -517,6 +486,54 @@
       {
         "label": "03:40",
         "count": 0
+      },
+      {
+        "label": "04:00",
+        "count": 1
+      },
+      {
+        "label": "04:20",
+        "count": 3
+      },
+      {
+        "label": "04:40",
+        "count": 1
+      },
+      {
+        "label": "05:00",
+        "count": 2
+      },
+      {
+        "label": "05:20",
+        "count": 0
+      },
+      {
+        "label": "05:40",
+        "count": 2
+      },
+      {
+        "label": "06:00",
+        "count": 3
+      },
+      {
+        "label": "06:20",
+        "count": 1
+      },
+      {
+        "label": "06:40",
+        "count": 3
+      },
+      {
+        "label": "07:00",
+        "count": 0
+      },
+      {
+        "label": "07:20",
+        "count": 2
+      },
+      {
+        "label": "07:40",
+        "count": 0
       }
     ],
     "user_reports_24h_meta": {
@@ -525,14 +542,14 @@
       "window_hours": 24,
       "sample_count": 72,
       "interval_minutes": 20,
-      "last_reviewed_at": "2026-12-06T22:52:27-05:00"
+      "last_reviewed_at": "2026-12-07T02:48:22-05:00"
     },
     "secondary_sources": [
       {
         "source": "IsDown",
         "available": true,
         "reports_24h": 106,
-        "last_reviewed_at": "2026-12-06T22:52:27-05:00"
+        "last_reviewed_at": "2026-12-07T02:48:22-05:00"
       }
     ],
     "current_status_origin": "Claude Statuspage API",
@@ -540,9 +557,9 @@
     "components": [
       {
         "name": "claude.ai",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-12-02T05:10:19.245Z",
+        "status": "major outage",
+        "health": "major_outage",
+        "updated_at": "2026-12-07T07:30:16.049Z",
         "source": "Claude Statuspage API"
       },
       {
@@ -568,9 +585,9 @@
       },
       {
         "name": "Claude API (api.anthropic.com)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-11-27T10:40:12.367Z",
+        "status": "major outage",
+        "health": "major_outage",
+        "updated_at": "2026-12-07T07:30:16.092Z",
         "source": "Claude Statuspage API"
       },
       {
@@ -582,16 +599,16 @@
       },
       {
         "name": "Claude Code",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-11-27T10:40:12.396Z",
+        "status": "major outage",
+        "health": "major_outage",
+        "updated_at": "2026-12-07T07:30:16.134Z",
         "source": "Claude Statuspage API"
       },
       {
         "name": "Claude Cowork",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-11-27T10:40:12.511Z",
+        "status": "major outage",
+        "health": "major_outage",
+        "updated_at": "2026-12-07T07:30:16.174Z",
         "source": "Claude Statuspage API"
       },
       {
@@ -612,6 +629,20 @@
     "scheduled_maintenances": []
   },
   "reports": [
+    {
+      "title": "Elevated errors for multiple models",
+      "url": "https://status.anthropic.com/#2026-12-07T07:33:53Z",
+      "published_at": "2026-12-07T07:33:53Z",
+      "source": "StatusGator",
+      "meta": "Yes"
+    },
+    {
+      "title": "Elevated errors for multiple models",
+      "url": "https://status.anthropic.com/incidents/ghh37vs48662",
+      "published_at": "2026-12-07T07:30:15.950Z",
+      "source": "Claude Statuspage API",
+      "meta": "Critical / Investigating"
+    },
     {
       "title": "Degraded performance on claude.ai and platform.claude.com",
       "url": "https://status.anthropic.com/#2026-12-02T03:59:07Z",
@@ -653,20 +684,6 @@
       "published_at": "2026-11-24T17:19:31.951Z",
       "source": "Claude Statuspage API",
       "meta": "Major / Resolved"
-    },
-    {
-      "title": "Claude for Microsoft 365 add-in missing for some users",
-      "url": "https://status.anthropic.com/#2026-11-24T00:13:48Z",
-      "published_at": "2026-11-24T00:13:48Z",
-      "source": "StatusGator",
-      "meta": "Yes"
-    },
-    {
-      "title": "Claude for Microsoft 365 add-in missing for some users",
-      "url": "https://status.anthropic.com/incidents/3vbyqgnswwxq",
-      "published_at": "2026-11-24T00:10:40.018Z",
-      "source": "Claude Statuspage API",
-      "meta": "Major / Resolved"
     }
   ],
   "known_resources": [
@@ -675,45 +692,53 @@
       "url": "https://status.anthropic.com/",
       "source": "Official",
       "meta": "Statuspage",
-      "published_at": "2026-12-07T03:52:28.873691Z"
+      "published_at": "2026-12-07T07:48:23.821555Z"
     },
     {
       "title": "Claude Status API (Statuspage v2)",
       "url": "https://status.anthropic.com/api/v2/status.json",
       "source": "Official",
       "meta": "JSON endpoint",
-      "published_at": "2026-12-07T03:52:28.873691Z"
+      "published_at": "2026-12-07T07:48:23.821555Z"
     },
     {
       "title": "Claude Status history RSS",
       "url": "https://status.anthropic.com/history.rss",
       "source": "Official",
       "meta": "RSS feed",
-      "published_at": "2026-12-07T03:52:28.873691Z"
+      "published_at": "2026-12-07T07:48:23.821555Z"
     },
     {
       "title": "Statuspage API overview (Atlassian)",
       "url": "https://support.atlassian.com/statuspage/docs/what-are-the-different-apis-under-statuspage/",
       "source": "Official",
       "meta": "Statuspage docs",
-      "published_at": "2026-12-07T03:52:28.873691Z"
+      "published_at": "2026-12-07T07:48:23.821555Z"
     },
     {
       "title": "Claude Help Center",
       "url": "https://docs.anthropic.com/",
       "source": "Official",
       "meta": "Support",
-      "published_at": "2026-12-07T03:52:28.873691Z"
+      "published_at": "2026-12-07T07:48:23.821555Z"
     }
   ],
   "news": [
     {
-      "title": "Claude Statuspage API: All Systems Operational",
+      "title": "Claude Statuspage API: Partial System Outage",
       "url": "https://status.anthropic.com/",
-      "published_at": "2026-12-07T03:52:28.423088Z",
+      "published_at": "2026-12-07T07:48:23.429341Z",
       "source": "Claude Statuspage API",
       "channel": "official-status-page",
-      "meta": "Indicator: none"
+      "meta": "Indicator: major"
+    },
+    {
+      "title": "Elevated errors for multiple models",
+      "url": "https://status.anthropic.com/incidents/ghh37vs48662#qqskrnf86570",
+      "published_at": "2026-12-07T07:30:16.260Z",
+      "source": "Claude Statuspage API",
+      "channel": "official-status-page",
+      "meta": "Investigating / Critical / Investigating / We are currently investigating this issue."
     },
     {
       "title": "Delays in the arrival of purchased Claude credits",
@@ -762,14 +787,6 @@
       "source": "Claude Statuspage API",
       "channel": "official-status-page",
       "meta": "Monitoring / Major / Resolved / A fix has been deployed for the issue affecting Claude services and we are monitoring for recovery."
-    },
-    {
-      "title": "Degraded performance for Claude Fable 5.2",
-      "url": "https://status.anthropic.com/incidents/0x1yvzkfmmxj#tn980bdf7p7w",
-      "published_at": "2026-11-27T10:34:49.318Z",
-      "source": "Claude Statuspage API",
-      "channel": "official-status-page",
-      "meta": "Identified / Major / Resolved / We have identified the cause of elevated errors on requests to Claude Fable 5.2 and are working on a fix. We will provide an update as soon as possible."
     }
   ],
   "social": [],
@@ -785,11 +802,11 @@
       "ok": true,
       "error": null,
       "item_count": 8,
-      "last_item_at": "2026-12-07T03:52:26.815274Z",
+      "last_item_at": "2026-12-07T07:48:22.143422Z",
       "freshness": "fresh",
       "age_minutes": 0,
-      "duration_ms": 732,
-      "fetched_at": "2026-12-07T03:52:26.815296Z",
+      "duration_ms": 647,
+      "fetched_at": "2026-12-07T07:48:22.143453Z",
       "cache_hit": false
     },
     {
@@ -803,11 +820,11 @@
       "ok": true,
       "error": null,
       "item_count": 72,
-      "last_item_at": "2026-12-06T22:52:27-05:00",
+      "last_item_at": "2026-12-07T02:48:22-05:00",
       "freshness": "fresh",
       "age_minutes": 0,
-      "duration_ms": 1607,
-      "fetched_at": "2026-12-07T03:52:28.422891Z",
+      "duration_ms": 1285,
+      "fetched_at": "2026-12-07T07:48:23.429141Z",
       "cache_hit": false
     },
     {
@@ -821,17 +838,17 @@
       "ok": true,
       "error": null,
       "item_count": 24,
-      "last_item_at": "2026-12-07T03:52:28.423088Z",
+      "last_item_at": "2026-12-07T07:48:23.429341Z",
       "freshness": "fresh",
       "age_minutes": 0,
-      "duration_ms": 449,
-      "fetched_at": "2026-12-07T03:52:28.872739Z",
+      "duration_ms": 391,
+      "fetched_at": "2026-12-07T07:48:23.820545Z",
       "cache_hit": false
     }
   ],
   "source_transparency": {
     "schema_version": 1,
-    "generated_at": "2026-12-07T03:52:28.873691Z",
+    "generated_at": "2026-12-07T07:48:23.821555Z",
     "overview": {
       "confidence_score": 100.0,
       "confidence_tier": "high",
@@ -853,7 +870,7 @@
     },
     "decision": {
       "health": "ok",
-      "severity_key": "stable",
+      "severity_key": "major",
       "explanation": "All configured sources are healthy and recently refreshed."
     },
     "sources": [
@@ -868,9 +885,9 @@
         "latest": {
           "ok": true,
           "freshness": "fresh",
-          "duration_ms": 732,
+          "duration_ms": 647,
           "cache_hit": false,
-          "at": "2026-12-07T03:52:26Z"
+          "at": "2026-12-07T07:48:21Z"
         },
         "metrics_24h": {
           "runs": 7,
@@ -879,19 +896,19 @@
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 638.9
+          "avg_duration_ms": 682.0
         },
         "metrics_7d": {
-          "runs": 27,
-          "ok": 27,
+          "runs": 28,
+          "ok": 28,
           "stale": 0,
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 480.5
+          "avg_duration_ms": 486.4
         },
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-07T03:52:26Z",
+        "last_success_at": "2026-12-07T07:48:21Z",
         "last_failure_at": null
       },
       {
@@ -905,9 +922,9 @@
         "latest": {
           "ok": true,
           "freshness": "fresh",
-          "duration_ms": 1607,
+          "duration_ms": 1285,
           "cache_hit": false,
-          "at": "2026-12-07T03:52:26Z"
+          "at": "2026-12-07T07:48:21Z"
         },
         "metrics_24h": {
           "runs": 7,
@@ -916,19 +933,19 @@
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 1191.7
+          "avg_duration_ms": 1267.1
         },
         "metrics_7d": {
-          "runs": 27,
-          "ok": 26,
+          "runs": 28,
+          "ok": 27,
           "stale": 1,
-          "success_rate": 96.3,
-          "stale_rate": 3.7,
+          "success_rate": 96.4,
+          "stale_rate": 3.6,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 1352.6
+          "avg_duration_ms": 1350.2
         },
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-07T03:52:26Z",
+        "last_success_at": "2026-12-07T07:48:21Z",
         "last_failure_at": "2026-12-04T19:21:13Z"
       },
       {
@@ -942,9 +959,9 @@
         "latest": {
           "ok": true,
           "freshness": "fresh",
-          "duration_ms": 449,
+          "duration_ms": 391,
           "cache_hit": false,
-          "at": "2026-12-07T03:52:26Z"
+          "at": "2026-12-07T07:48:21Z"
         },
         "metrics_24h": {
           "runs": 7,
@@ -953,38 +970,89 @@
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 381.1
+          "avg_duration_ms": 375.4
         },
         "metrics_7d": {
-          "runs": 27,
-          "ok": 27,
+          "runs": 28,
+          "ok": 28,
           "stale": 0,
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 363.1
+          "avg_duration_ms": 364.1
         },
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-07T03:52:26Z",
+        "last_success_at": "2026-12-07T07:48:21Z",
         "last_failure_at": null
       }
     ]
   },
   "changes": {
-    "generated_at": "2026-12-07T03:52:28.873691Z",
+    "generated_at": "2026-12-07T07:48:23.821555Z",
     "incidents": {
-      "new": [],
+      "new": [
+        {
+          "id": "405a132fd62ab082",
+          "title": "Elevated errors for multiple models",
+          "started_at": "2026-12-07T07:33:53Z",
+          "duration": "",
+          "acknowledgement": "Yes",
+          "url": "https://status.anthropic.com/"
+        },
+        {
+          "id": "d026e268cf81bdf9",
+          "title": "Elevated errors for multiple models",
+          "started_at": "2026-12-07T07:30:15.950Z",
+          "duration": "18m ongoing",
+          "acknowledgement": "Critical / Investigating",
+          "url": "https://status.anthropic.com/"
+        }
+      ],
       "updated": [],
-      "resolved": []
+      "resolved": [
+        {
+          "id": "9f687ba687fdbea0",
+          "title": "Claude for Microsoft 365 add-in missing for some users",
+          "started_at": "2026-11-24T00:13:48Z",
+          "duration": "6d 20h 35m",
+          "acknowledgement": "Yes",
+          "url": "https://status.anthropic.com/"
+        },
+        {
+          "id": "79bb0b81dde6278d",
+          "title": "Claude for Microsoft 365 add-in missing for some users",
+          "started_at": "2026-11-24T00:10:40.018Z",
+          "duration": "6d 20h 34m",
+          "acknowledgement": "Major / Resolved",
+          "url": "https://status.anthropic.com/"
+        }
+      ]
     },
     "reports": {
-      "new": []
+      "new": [
+        {
+          "id": "721df7f6bfc9dba8",
+          "title": "Elevated errors for multiple models",
+          "url": "https://status.anthropic.com/#2026-12-07T07:33:53Z",
+          "published_at": "2026-12-07T07:33:53Z",
+          "source": "StatusGator",
+          "meta": "Yes"
+        },
+        {
+          "id": "bbe74d66710860da",
+          "title": "Elevated errors for multiple models",
+          "url": "https://status.anthropic.com/incidents/ghh37vs48662",
+          "published_at": "2026-12-07T07:30:15.950Z",
+          "source": "Claude Statuspage API",
+          "meta": "Critical / Investigating"
+        }
+      ]
     },
     "summary": {
-      "new_incidents": 0,
+      "new_incidents": 2,
       "updated_incidents": 0,
-      "resolved_incidents": 0,
-      "new_reports": 0
+      "resolved_incidents": 2,
+      "new_reports": 2
     }
   }
 }
