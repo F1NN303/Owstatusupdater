@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-15T16:57:02.191873Z",
+  "generated_at": "2026-12-16T03:10:35.982501Z",
   "health": "ok",
   "analytics": {
-    "severity_key": "degraded",
-    "severity_score": 5,
+    "severity_key": "stable",
+    "severity_score": 2,
     "source_ok_count": 3,
     "source_total_count": 3,
     "model_version": "cloudflare-1.0",
     "scoring_profile": "official_first_v1",
     "score_breakdown": {
       "reports": 0.0,
-      "incidents": 3.4,
+      "incidents": 3.1,
       "source_health": 0.0,
       "corroboration_bonus": 0.0,
       "support_score": 0.18,
-      "profile_adjustment": 1.95
+      "profile_adjustment": 0.0
     },
     "signal_metrics": {
       "reports_24h": 109,
-      "recent_incidents_6h": 1,
-      "recent_incidents_24h": 1,
+      "recent_incidents_6h": 0,
+      "recent_incidents_24h": 2,
       "cross_source": {
         "report_score": 0.0,
         "news_score": 0.18,
@@ -36,34 +36,34 @@
       "false_positive_cap_applied": false,
       "recency_decay": true,
       "official_operational_cap_applied": false,
-      "official_active_incident_floor_applied": true,
+      "official_active_incident_floor_applied": false,
       "profile_unrecognized": false
     },
     "source_conflict": {
-      "has_conflict": false,
-      "level": "none",
-      "reason": "aligned",
+      "has_conflict": true,
+      "level": "medium",
+      "reason": "official_degraded_vs_aggregate_normal",
       "official_status": "degraded",
-      "derived_severity": "degraded",
+      "derived_severity": "stable",
       "source_ok": 3,
       "source_total": 3,
-      "summary": "Official and aggregate status signals are aligned."
+      "summary": "Official status indicates degradation while aggregate severity is low."
     }
   },
   "regions": {
     "eu": {
-      "severity_key": "degraded",
-      "severity_score": 6,
+      "severity_key": "minor",
+      "severity_score": 2,
       "report_weight": 0.5
     },
     "na": {
-      "severity_key": "degraded",
-      "severity_score": 6,
+      "severity_key": "minor",
+      "severity_score": 2,
       "report_weight": 0.5
     },
     "apac": {
-      "severity_key": "minor",
-      "severity_score": 3,
+      "severity_key": "stable",
+      "severity_score": 1,
       "report_weight": 0.0
     }
   },
@@ -73,10 +73,42 @@
       {
         "title": "Cloudflare Statuspage API: Partially Degraded Service",
         "url": "https://www.cloudflarestatus.com/",
-        "published_at": "2026-12-15T16:57:01.753962Z",
+        "published_at": "2026-12-16T03:10:35.808811Z",
         "source": "Cloudflare Statuspage API",
         "channel": "official-status-page",
         "meta": "Indicator: minor"
+      },
+      {
+        "title": "AI Gateway Meta models returning 503 errors",
+        "url": "https://www.cloudflarestatus.com/incidents/v7x1svm4k0n6#hb6r56ko5dxj",
+        "published_at": "2026-12-15T23:22:36.414Z",
+        "source": "Cloudflare Statuspage API",
+        "channel": "official-status-page",
+        "meta": "Resolved / Minor / Resolved / This incident has been resolved."
+      },
+      {
+        "title": "Cloudflare Workers API Error",
+        "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5#i7dp1orvxz4h",
+        "published_at": "2026-12-15T18:47:31.880Z",
+        "source": "Cloudflare Statuspage API",
+        "channel": "official-status-page",
+        "meta": "Resolved / Minor / Resolved / This incident has been resolved."
+      },
+      {
+        "title": "Cloudflare Workers API Error",
+        "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5#aq86hubdvday",
+        "published_at": "2026-12-15T18:42:00.907Z",
+        "source": "Cloudflare Statuspage API",
+        "channel": "official-status-page",
+        "meta": "Monitoring / Minor / Resolved / API is recovering"
+      },
+      {
+        "title": "Cloudflare Workers API Error",
+        "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5#62vk2og5zuz1",
+        "published_at": "2026-12-15T18:34:23.270Z",
+        "source": "Cloudflare Statuspage API",
+        "channel": "official-status-page",
+        "meta": "Identified / Minor / Resolved / Cloudflare identified an increased errors when interacting with Workers API and Workers configuration in the dashboard. Customers might experience longer wait times on Workers endpoints, particularly when deploying a script. Workers that ar"
       },
       {
         "title": "AI Gateway Meta models returning 503 errors",
@@ -84,7 +116,7 @@
         "published_at": "2026-12-15T16:23:22.216Z",
         "source": "Cloudflare Statuspage API",
         "channel": "official-status-page",
-        "meta": "Investigating / Minor / Investigating / We are currently investigating an issue where requests to Meta models through AI Gateway unified billing are returning 503 errors. Our team is currently investigating this issue."
+        "meta": "Investigating / Minor / Resolved / We are currently investigating an issue where requests to Meta models through AI Gateway unified billing are returning 503 errors. Our team is currently investigating this issue."
       },
       {
         "title": "Network Performance Issues in Luoyang Beijiao, China",
@@ -117,55 +149,31 @@
         "source": "Cloudflare Statuspage API",
         "channel": "official-status-page",
         "meta": "Resolved / Minor / Resolved / Cloudflare is aware that between 10:56 and 11:00 UTC, there were Network Performance issues in Paris, France (CDG) datacenter. Users may have seen an increase in HTTP errors. This has since been recovered."
-      },
-      {
-        "title": "Elevated R2 error rates in Eastern North America region",
-        "url": "https://www.cloudflarestatus.com/incidents/j1mkfnyzehvm#5np8nikvrszk",
-        "published_at": "2026-12-11T16:30:12.366Z",
-        "source": "Cloudflare Statuspage API",
-        "channel": "official-status-page",
-        "meta": "Resolved / Minor / Resolved / This incident has been resolved."
-      },
-      {
-        "title": "Elevated R2 error rates in Eastern North America region",
-        "url": "https://www.cloudflarestatus.com/incidents/j1mkfnyzehvm#7hey2ms5qlco",
-        "published_at": "2026-12-11T16:23:23.091Z",
-        "source": "Cloudflare Statuspage API",
-        "channel": "official-status-page",
-        "meta": "Monitoring / Minor / Resolved / A fix has been implemented and we are monitoring the results."
-      },
-      {
-        "title": "Elevated R2 error rates in Eastern North America region",
-        "url": "https://www.cloudflarestatus.com/incidents/j1mkfnyzehvm#w5w5v6cgu9xj",
-        "published_at": "2026-12-11T16:15:03.308Z",
-        "source": "Cloudflare Statuspage API",
-        "channel": "official-status-page",
-        "meta": "Investigating / Minor / Resolved / Cloudflare is investigating elevated error rates affecting requests to buckets in Eastern North America (ENAM). We are working to mitigate the issue and will provide further updates shortly."
-      },
-      {
-        "title": "Increased HTTP Errors in a few locations in the Middle East and Africa",
-        "url": "https://www.cloudflarestatus.com/incidents/fcxza02y1yhq#ila3pkcusl81",
-        "published_at": "2026-12-11T01:06:19.875Z",
-        "source": "Cloudflare Statuspage API",
-        "channel": "official-status-page",
-        "meta": "Resolved / Minor / Resolved / This incident has been resolved."
       }
     ],
-    "last_statement_at": "2026-12-15T16:57:01.753962Z"
+    "last_statement_at": "2026-12-16T03:10:35.808811Z"
   },
   "outage": {
     "source": "StatusGator",
     "source_type": "Downdetector-like",
     "url": "https://www.cloudflarestatus.com/",
-    "summary": "Cloudflare Statuspage reports an active incident: AI Gateway Meta models returning 503 errors.",
+    "summary": "Cloudflare Statuspage reports Partially Degraded Service. Latest listed incident started about 11h ago.",
     "current_status": "degraded",
     "reports_24h": 109,
     "incidents": [
       {
+        "title": "Cloudflare Workers API Error",
+        "started_at": "2026-12-15T18:34:23.270Z",
+        "duration": "13m",
+        "acknowledgement": "Minor / Resolved",
+        "source": "Cloudflare Statuspage API",
+        "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5"
+      },
+      {
         "title": "AI Gateway Meta models returning 503 errors",
         "started_at": "2026-12-15T16:23:22.216Z",
-        "duration": "33m ongoing",
-        "acknowledgement": "Minor / Investigating",
+        "duration": "6h 59m",
+        "acknowledgement": "Minor / Resolved",
         "source": "Cloudflare Statuspage API",
         "url": "https://www.cloudflarestatus.com/incidents/v7x1svm4k0n6"
       },
@@ -216,17 +224,13 @@
         "acknowledgement": "Minor / Resolved",
         "source": "Cloudflare Statuspage API",
         "url": "https://www.cloudflarestatus.com/incidents/fcxza02y1yhq"
-      },
-      {
-        "title": "SSL Certificate Provisioning Delays",
-        "started_at": "2026-12-10T11:53:04.238Z",
-        "duration": "4h 40m",
-        "acknowledgement": "Minor / Resolved",
-        "source": "Cloudflare Statuspage API",
-        "url": "https://www.cloudflarestatus.com/incidents/xgmf2gi54roi"
       }
     ],
     "top_reported_issues": [
+      {
+        "label": "Amsterdam, Netherlands - (AMS)",
+        "count": 1
+      },
       {
         "label": "Cloudflare Sites and Services",
         "count": 1
@@ -240,159 +244,31 @@
         "count": 1
       },
       {
+        "label": "Athens, Greece - (ATH)",
+        "count": 1
+      },
+      {
         "label": "Arica, Chile - (ARI)",
         "count": 1
       },
       {
+        "label": "Asunción, Paraguay - (ASU)",
+        "count": 1
+      },
+      {
         "label": "Annaba, Algeria - (AAE)",
-        "count": 1
-      },
-      {
-        "label": "Bangalore, India - (BLR)",
-        "count": 1
-      },
-      {
-        "label": "Belém, Brazil - (BEL)",
-        "count": 1
-      },
-      {
-        "label": "Belo Horizonte, Brazil - (CNF)",
         "count": 1
       }
     ],
     "top_reported_issues_meta": {
       "source": "Cloudflare Statuspage API",
       "kind": "degraded-components",
-      "mode": "active"
+      "mode": "snapshot"
     },
     "service_health_24h": [],
     "service_health_24h_meta": null,
     "reports_24h_origin": "IsDown",
     "user_reports_24h": [
-      {
-        "label": "17:00",
-        "count": 3
-      },
-      {
-        "label": "17:20",
-        "count": 1
-      },
-      {
-        "label": "17:40",
-        "count": 3
-      },
-      {
-        "label": "18:00",
-        "count": 0
-      },
-      {
-        "label": "18:20",
-        "count": 2
-      },
-      {
-        "label": "18:40",
-        "count": 0
-      },
-      {
-        "label": "19:00",
-        "count": 1
-      },
-      {
-        "label": "19:20",
-        "count": 3
-      },
-      {
-        "label": "19:40",
-        "count": 1
-      },
-      {
-        "label": "20:00",
-        "count": 1
-      },
-      {
-        "label": "20:20",
-        "count": 3
-      },
-      {
-        "label": "20:40",
-        "count": 1
-      },
-      {
-        "label": "21:00",
-        "count": 2
-      },
-      {
-        "label": "21:20",
-        "count": 0
-      },
-      {
-        "label": "21:40",
-        "count": 2
-      },
-      {
-        "label": "22:00",
-        "count": 3
-      },
-      {
-        "label": "22:20",
-        "count": 1
-      },
-      {
-        "label": "22:40",
-        "count": 3
-      },
-      {
-        "label": "23:00",
-        "count": 0
-      },
-      {
-        "label": "23:20",
-        "count": 2
-      },
-      {
-        "label": "23:40",
-        "count": 0
-      },
-      {
-        "label": "00:00",
-        "count": 0
-      },
-      {
-        "label": "00:20",
-        "count": 2
-      },
-      {
-        "label": "00:40",
-        "count": 0
-      },
-      {
-        "label": "01:00",
-        "count": 1
-      },
-      {
-        "label": "01:20",
-        "count": 3
-      },
-      {
-        "label": "01:40",
-        "count": 1
-      },
-      {
-        "label": "02:00",
-        "count": 2
-      },
-      {
-        "label": "02:20",
-        "count": 0
-      },
-      {
-        "label": "02:40",
-        "count": 2
-      },
-      {
-        "label": "03:00",
-        "count": 3
-      },
       {
         "label": "03:20",
         "count": 1
@@ -556,6 +432,130 @@
       {
         "label": "16:40",
         "count": 3
+      },
+      {
+        "label": "17:00",
+        "count": 1
+      },
+      {
+        "label": "17:20",
+        "count": 2
+      },
+      {
+        "label": "17:40",
+        "count": 0
+      },
+      {
+        "label": "18:00",
+        "count": 1
+      },
+      {
+        "label": "18:20",
+        "count": 3
+      },
+      {
+        "label": "18:40",
+        "count": 1
+      },
+      {
+        "label": "19:00",
+        "count": 2
+      },
+      {
+        "label": "19:20",
+        "count": 0
+      },
+      {
+        "label": "19:40",
+        "count": 2
+      },
+      {
+        "label": "20:00",
+        "count": 2
+      },
+      {
+        "label": "20:20",
+        "count": 0
+      },
+      {
+        "label": "20:40",
+        "count": 2
+      },
+      {
+        "label": "21:00",
+        "count": 3
+      },
+      {
+        "label": "21:20",
+        "count": 1
+      },
+      {
+        "label": "21:40",
+        "count": 3
+      },
+      {
+        "label": "22:00",
+        "count": 0
+      },
+      {
+        "label": "22:20",
+        "count": 2
+      },
+      {
+        "label": "22:40",
+        "count": 0
+      },
+      {
+        "label": "23:00",
+        "count": 1
+      },
+      {
+        "label": "23:20",
+        "count": 3
+      },
+      {
+        "label": "23:40",
+        "count": 1
+      },
+      {
+        "label": "00:00",
+        "count": 1
+      },
+      {
+        "label": "00:20",
+        "count": 3
+      },
+      {
+        "label": "00:40",
+        "count": 1
+      },
+      {
+        "label": "01:00",
+        "count": 2
+      },
+      {
+        "label": "01:20",
+        "count": 0
+      },
+      {
+        "label": "01:40",
+        "count": 2
+      },
+      {
+        "label": "02:00",
+        "count": 3
+      },
+      {
+        "label": "02:20",
+        "count": 1
+      },
+      {
+        "label": "02:40",
+        "count": 3
+      },
+      {
+        "label": "03:00",
+        "count": 0
       }
     ],
     "user_reports_24h_meta": {
@@ -564,14 +564,14 @@
       "window_hours": 24,
       "sample_count": 72,
       "interval_minutes": 20,
-      "last_reviewed_at": "2026-12-15T11:57:00-05:00"
+      "last_reviewed_at": "2026-12-15T22:10:33-05:00"
     },
     "secondary_sources": [
       {
         "source": "IsDown",
         "available": true,
         "reports_24h": 109,
-        "last_reviewed_at": "2026-12-15T11:57:00-05:00"
+        "last_reviewed_at": "2026-12-15T22:10:33-05:00"
       }
     ],
     "current_status_origin": "Cloudflare Statuspage API",
@@ -579,16 +579,16 @@
     "components": [
       {
         "name": "Amsterdam, Netherlands - (AMS)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-12-15T04:07:33.554Z",
+        "status": "degraded",
+        "health": "under_maintenance",
+        "updated_at": "2026-12-16T00:30:12.282Z",
         "source": "Cloudflare Statuspage API"
       },
       {
         "name": "Cloudflare Sites and Services",
         "status": "degraded",
         "health": "degraded_performance",
-        "updated_at": "2026-12-15T16:23:22.216Z",
+        "updated_at": "2026-12-15T23:22:36.414Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -656,9 +656,9 @@
       },
       {
         "name": "Athens, Greece - (ATH)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-12-11T08:33:20.683Z",
+        "status": "degraded",
+        "health": "partial_outage",
+        "updated_at": "2026-12-16T00:39:53.187Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -679,14 +679,14 @@
         "name": "Almaty, Kazakhstan - (ALA)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T21:35:33.602Z",
+        "updated_at": "2026-12-15T19:31:20.559Z",
         "source": "Cloudflare Statuspage API"
       },
       {
         "name": "Astara, Azerbaijan - (LLK)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-08T22:51:27.882Z",
+        "updated_at": "2026-12-15T20:37:21.239Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -721,14 +721,14 @@
         "name": "Baghdad, Iraq - (BGW)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T08:17:26.428Z",
+        "updated_at": "2026-12-15T23:06:53.189Z",
         "source": "Cloudflare Statuspage API"
       },
       {
         "name": "Asunción, Paraguay - (ASU)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-12-11T05:55:59.043Z",
+        "status": "degraded",
+        "health": "under_maintenance",
+        "updated_at": "2026-12-16T02:29:23.155Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -770,7 +770,7 @@
         "name": "Baku, Azerbaijan - (GYD)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T12:12:21.510Z",
+        "updated_at": "2026-12-15T22:47:50.900Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -796,9 +796,9 @@
       },
       {
         "name": "Belém, Brazil - (BEL)",
-        "status": "degraded",
-        "health": "under_maintenance",
-        "updated_at": "2026-12-15T08:47:20.567Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T20:00:43.804Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -826,7 +826,7 @@
         "name": "Belo Horizonte, Brazil - (CNF)",
         "status": "degraded",
         "health": "under_maintenance",
-        "updated_at": "2026-12-14T21:00:19.738Z",
+        "updated_at": "2026-12-15T20:00:43.872Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -838,9 +838,9 @@
       },
       {
         "name": "Christchurch, New Zealand - (CHC)",
-        "status": "degraded",
-        "health": "partial_outage",
-        "updated_at": "2026-12-15T16:42:20.738Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T22:42:50.638Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -859,9 +859,9 @@
       },
       {
         "name": "Beirut, Lebanon - (BEY)",
-        "status": "degraded",
-        "health": "under_maintenance",
-        "updated_at": "2026-12-15T16:13:21.241Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T22:07:50.545Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -889,7 +889,7 @@
         "name": "Bordeaux, France - (BOD)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-11T21:14:15.479Z",
+        "updated_at": "2026-12-16T01:52:53.217Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -908,9 +908,9 @@
       },
       {
         "name": "Bogotá, Colombia - (BOG)",
-        "status": "degraded",
-        "health": "under_maintenance",
-        "updated_at": "2026-12-14T07:30:56.707Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T21:05:51.292Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -929,9 +929,9 @@
       },
       {
         "name": "Dammam, Saudi Arabia - (DMM)",
-        "status": "degraded",
-        "health": "under_maintenance",
-        "updated_at": "2026-12-15T14:15:21.331Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-16T02:28:53.249Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -952,7 +952,7 @@
         "name": "Doha, Qatar - (DOH)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T08:10:20.904Z",
+        "updated_at": "2026-12-16T00:15:23.202Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -966,7 +966,7 @@
         "name": "Dar es Salaam, Tanzania - (DAR)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T06:11:23.267Z",
+        "updated_at": "2026-12-15T22:52:22.330Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1001,7 +1001,7 @@
         "name": "Dubai, United Arab Emirates - (DXB)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-11T07:26:58.267Z",
+        "updated_at": "2026-12-15T23:06:53.189Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1062,9 +1062,9 @@
       },
       {
         "name": "Charlotte, United States - (CLT)",
-        "status": "degraded",
-        "health": "partial_outage",
-        "updated_at": "2026-12-15T16:22:21.317Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T18:00:51.414Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1204,14 +1204,14 @@
         "name": "Johannesburg, South Africa - (JNB)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T13:17:51.573Z",
+        "updated_at": "2026-12-16T01:43:23.134Z",
         "source": "Cloudflare Statuspage API"
       },
       {
         "name": "Kuwait City, Kuwait - (KWI)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T01:13:20.778Z",
+        "updated_at": "2026-12-16T01:02:20.398Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1265,9 +1265,9 @@
       },
       {
         "name": "Manama, Bahrain - (BAH)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-12-14T23:06:31.400Z",
+        "status": "degraded",
+        "health": "under_maintenance",
+        "updated_at": "2026-12-15T22:44:51.223Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1288,7 +1288,7 @@
         "name": "Chittagong, Bangladesh - (CGP)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-11-17T20:57:37.489Z",
+        "updated_at": "2026-12-15T19:56:21.188Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1300,9 +1300,9 @@
       },
       {
         "name": "Frankfurt, Germany - (FRA)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-12-15T10:48:50.663Z",
+        "status": "degraded",
+        "health": "under_maintenance",
+        "updated_at": "2026-12-16T02:03:23.142Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1323,7 +1323,7 @@
         "name": "Colombo, Sri Lanka - (CMB)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T21:16:31.775Z",
+        "updated_at": "2026-12-15T21:46:23.258Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1370,16 +1370,16 @@
       },
       {
         "name": "Geneva, Switzerland - (GVA)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-11-18T03:08:31.607Z",
+        "status": "degraded",
+        "health": "partial_outage",
+        "updated_at": "2026-12-16T01:43:23.134Z",
         "source": "Cloudflare Statuspage API"
       },
       {
         "name": "Dhaka, Bangladesh - (DAC)",
-        "status": "degraded",
-        "health": "under_maintenance",
-        "updated_at": "2026-12-15T14:54:20.980Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T20:05:23.201Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1407,7 +1407,7 @@
         "name": "Fortaleza, Brazil - (FOR)",
         "status": "degraded",
         "health": "under_maintenance",
-        "updated_at": "2026-12-14T21:00:19.868Z",
+        "updated_at": "2026-12-15T20:00:43.731Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1435,7 +1435,7 @@
         "name": "Nasiriyah, Iraq - (XNH)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T13:12:23.313Z",
+        "updated_at": "2026-12-16T02:42:20.144Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1456,7 +1456,7 @@
         "name": "Mombasa, Kenya - (MBA)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-09T01:51:50.463Z",
+        "updated_at": "2026-12-16T02:50:50.201Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1519,7 +1519,7 @@
         "name": "Riyadh, Saudi Arabia - (RUH)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T01:37:01.328Z",
+        "updated_at": "2026-12-16T02:42:20.144Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1533,7 +1533,7 @@
         "name": "Nairobi, Kenya - (NBO)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T05:59:01.350Z",
+        "updated_at": "2026-12-15T22:56:53.706Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1554,7 +1554,7 @@
         "name": "Halifax, Canada - (YHZ)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-11T07:35:50.754Z",
+        "updated_at": "2026-12-15T19:32:51.544Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1575,7 +1575,7 @@
         "name": "Istanbul, Turkey - (IST)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T03:35:33.443Z",
+        "updated_at": "2026-12-16T02:24:53.166Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1587,9 +1587,9 @@
       },
       {
         "name": "Honolulu, United States - (HNL)",
-        "status": "degraded",
-        "health": "partial_outage",
-        "updated_at": "2026-12-15T16:06:50.807Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T20:02:21.333Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1659,7 +1659,7 @@
         "name": "Izmir, Turkey - (ADB)",
         "status": "degraded",
         "health": "partial_outage",
-        "updated_at": "2026-12-15T01:25:01.433Z",
+        "updated_at": "2026-12-15T23:00:17.787Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1755,9 +1755,9 @@
       },
       {
         "name": "London, United Kingdom - (LHR)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-12-15T03:09:01.391Z",
+        "status": "degraded",
+        "health": "under_maintenance",
+        "updated_at": "2026-12-16T02:08:20.180Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1785,7 +1785,7 @@
         "name": "Tunis, Tunisia - (TUN)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T04:09:01.543Z",
+        "updated_at": "2026-12-16T02:29:20.085Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1874,9 +1874,9 @@
       },
       {
         "name": "Manaus, Brazil - (MAO)",
-        "status": "degraded",
-        "health": "under_maintenance",
-        "updated_at": "2026-12-15T00:00:31.343Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T20:36:23.219Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1960,7 +1960,7 @@
         "name": "Jakarta, Indonesia - (CGK)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T06:05:31.495Z",
+        "updated_at": "2026-12-15T18:43:23.164Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -1988,7 +1988,7 @@
         "name": "Panama City, Panama - (PTY)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T06:44:31.370Z",
+        "updated_at": "2026-12-15T20:16:50.588Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2042,9 +2042,9 @@
       },
       {
         "name": "Kampala, Uganda - (EBB)",
-        "status": "degraded",
-        "health": "partial_outage",
-        "updated_at": "2026-12-15T13:48:21.491Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T23:37:20.843Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2072,14 +2072,14 @@
         "name": "Porto Alegre, Brazil - (POA)",
         "status": "degraded",
         "health": "under_maintenance",
-        "updated_at": "2026-12-14T23:08:31.333Z",
+        "updated_at": "2026-12-15T20:00:43.629Z",
         "source": "Cloudflare Statuspage API"
       },
       {
         "name": "Minsk, Belarus - (MSQ)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T04:38:01.397Z",
+        "updated_at": "2026-12-16T01:47:50.777Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2100,7 +2100,7 @@
         "name": "Moscow, Russia - (DME)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T01:40:31.149Z",
+        "updated_at": "2026-12-16T00:43:53.771Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2212,14 +2212,14 @@
         "name": "Karachi, Pakistan - (KHI)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T01:45:31.392Z",
+        "updated_at": "2026-12-15T22:26:23.196Z",
         "source": "Cloudflare Statuspage API"
       },
       {
         "name": "Ribeirao Preto, Brazil - (RAO)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T05:04:56.529Z",
+        "updated_at": "2026-12-15T21:42:50.644Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2233,7 +2233,7 @@
         "name": "Kathmandu, Nepal - (KTM)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T01:15:01.332Z",
+        "updated_at": "2026-12-15T20:18:23.197Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2259,9 +2259,9 @@
       },
       {
         "name": "Paris, France - (CDG)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-12-15T02:42:34.010Z",
+        "status": "degraded",
+        "health": "under_maintenance",
+        "updated_at": "2026-12-16T01:09:20.836Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2310,7 +2310,7 @@
         "name": "Santiago, Chile - (SCL)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T16:39:20.652Z",
+        "updated_at": "2026-12-15T21:13:21.143Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2450,7 +2450,7 @@
         "name": "Constantine, Algeria - (CZL)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T05:24:01.454Z",
+        "updated_at": "2026-12-15T22:04:21.422Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2527,7 +2527,7 @@
         "name": "Sofia, Bulgaria - (SOF)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T02:50:01.458Z",
+        "updated_at": "2026-12-15T23:55:23.862Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2667,7 +2667,7 @@
         "name": "Tbilisi, Georgia - (TBS)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-10T22:26:58.039Z",
+        "updated_at": "2026-12-16T01:28:50.124Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2693,9 +2693,9 @@
       },
       {
         "name": "Thessaloniki, Greece - (SKG)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-11-19T04:11:28.688Z",
+        "status": "degraded",
+        "health": "partial_outage",
+        "updated_at": "2026-12-15T23:17:20.499Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2819,9 +2819,9 @@
       },
       {
         "name": "Warsaw, Poland - (WAW)",
-        "status": "operational",
-        "health": "operational",
-        "updated_at": "2026-11-04T07:00:28.421Z",
+        "status": "degraded",
+        "health": "under_maintenance",
+        "updated_at": "2026-12-16T02:42:53.151Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2931,9 +2931,9 @@
       },
       {
         "name": "Seoul, South Korea - (ICN)",
-        "status": "degraded",
-        "health": "under_maintenance",
-        "updated_at": "2026-12-15T16:25:23.179Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T20:16:53.317Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -2982,7 +2982,7 @@
         "name": "Singapore, Singapore - (SIN)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T22:00:22.423Z",
+        "updated_at": "2026-12-15T22:00:22.178Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -3120,9 +3120,9 @@
       },
       {
         "name": "AI Gateway",
-        "status": "degraded",
-        "health": "degraded_performance",
-        "updated_at": "2026-12-15T16:23:22.216Z",
+        "status": "operational",
+        "health": "operational",
+        "updated_at": "2026-12-15T23:22:36.414Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -3171,14 +3171,14 @@
         "name": "Workers",
         "status": "degraded",
         "health": "degraded_performance",
-        "updated_at": "2026-12-09T21:29:43.041Z",
+        "updated_at": "2026-12-15T18:47:31.880Z",
         "source": "Cloudflare Statuspage API"
       },
       {
         "name": "Yerevan, Armenia - (EVN)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-14T03:12:31.009Z",
+        "updated_at": "2026-12-16T00:48:53.169Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -3360,7 +3360,7 @@
         "name": "Kannur, India - (CNN)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-11T20:55:50.339Z",
+        "updated_at": "2026-12-15T22:11:21.182Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -3794,7 +3794,7 @@
         "name": "Thimphu, Bhutan - (PBH)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-11-23T18:56:02.860Z",
+        "updated_at": "2026-12-15T19:58:21.282Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -3850,7 +3850,7 @@
         "name": "Lahore, Pakistan - (LHE)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-15T09:59:20.897Z",
+        "updated_at": "2026-12-15T22:37:23.139Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -3920,7 +3920,7 @@
         "name": "Astana, Kazakhstan - (NQZ)",
         "status": "degraded",
         "health": "under_maintenance",
-        "updated_at": "2026-12-14T15:00:29.369Z",
+        "updated_at": "2026-12-15T22:00:22.071Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -3955,7 +3955,7 @@
         "name": "Dushanbe, Tajikistan - (DYU)",
         "status": "operational",
         "health": "operational",
-        "updated_at": "2026-12-10T19:46:51.175Z",
+        "updated_at": "2026-12-15T21:38:53.171Z",
         "source": "Cloudflare Statuspage API"
       },
       {
@@ -3991,11 +3991,18 @@
   },
   "reports": [
     {
+      "title": "Cloudflare Workers API Error",
+      "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5",
+      "published_at": "2026-12-15T18:34:23.270Z",
+      "source": "Cloudflare Statuspage API",
+      "meta": "Minor / Resolved"
+    },
+    {
       "title": "AI Gateway Meta models returning 503 errors",
       "url": "https://www.cloudflarestatus.com/incidents/v7x1svm4k0n6",
       "published_at": "2026-12-15T16:23:22.216Z",
       "source": "Cloudflare Statuspage API",
-      "meta": "Minor / Investigating"
+      "meta": "Minor / Resolved"
     },
     {
       "title": "Network Performance Issues in Luoyang Beijiao, China",
@@ -4038,13 +4045,6 @@
       "published_at": "2026-12-10T14:57:27.599Z",
       "source": "Cloudflare Statuspage API",
       "meta": "Minor / Resolved"
-    },
-    {
-      "title": "SSL Certificate Provisioning Delays",
-      "url": "https://www.cloudflarestatus.com/incidents/xgmf2gi54roi",
-      "published_at": "2026-12-10T11:53:04.238Z",
-      "source": "Cloudflare Statuspage API",
-      "meta": "Minor / Resolved"
     }
   ],
   "known_resources": [
@@ -4053,52 +4053,84 @@
       "url": "https://www.cloudflarestatus.com/",
       "source": "Official",
       "meta": "Statuspage",
-      "published_at": "2026-12-15T16:57:02.191873Z"
+      "published_at": "2026-12-16T03:10:35.982501Z"
     },
     {
       "title": "Cloudflare Status API (Statuspage v2)",
       "url": "https://www.cloudflarestatus.com/api/v2/status.json",
       "source": "Official",
       "meta": "JSON endpoint",
-      "published_at": "2026-12-15T16:57:02.191873Z"
+      "published_at": "2026-12-16T03:10:35.982501Z"
     },
     {
       "title": "Cloudflare Status history RSS",
       "url": "https://www.cloudflarestatus.com/history.rss",
       "source": "Official",
       "meta": "RSS feed",
-      "published_at": "2026-12-15T16:57:02.191873Z"
+      "published_at": "2026-12-16T03:10:35.982501Z"
     },
     {
       "title": "Cloudflare Status API docs",
       "url": "https://www.cloudflarestatus.com/api",
       "source": "Official",
       "meta": "Status API docs",
-      "published_at": "2026-12-15T16:57:02.191873Z"
+      "published_at": "2026-12-16T03:10:35.982501Z"
     },
     {
       "title": "Statuspage API overview (Atlassian)",
       "url": "https://support.atlassian.com/statuspage/docs/what-are-the-different-apis-under-statuspage/",
       "source": "Official",
       "meta": "Statuspage docs",
-      "published_at": "2026-12-15T16:57:02.191873Z"
+      "published_at": "2026-12-16T03:10:35.982501Z"
     },
     {
       "title": "Cloudflare Support",
       "url": "https://developers.cloudflare.com/support/",
       "source": "Official",
       "meta": "Support",
-      "published_at": "2026-12-15T16:57:02.191873Z"
+      "published_at": "2026-12-16T03:10:35.982501Z"
     }
   ],
   "news": [
     {
       "title": "Cloudflare Statuspage API: Partially Degraded Service",
       "url": "https://www.cloudflarestatus.com/",
-      "published_at": "2026-12-15T16:57:01.753962Z",
+      "published_at": "2026-12-16T03:10:35.808811Z",
       "source": "Cloudflare Statuspage API",
       "channel": "official-status-page",
       "meta": "Indicator: minor"
+    },
+    {
+      "title": "AI Gateway Meta models returning 503 errors",
+      "url": "https://www.cloudflarestatus.com/incidents/v7x1svm4k0n6#hb6r56ko5dxj",
+      "published_at": "2026-12-15T23:22:36.414Z",
+      "source": "Cloudflare Statuspage API",
+      "channel": "official-status-page",
+      "meta": "Resolved / Minor / Resolved / This incident has been resolved."
+    },
+    {
+      "title": "Cloudflare Workers API Error",
+      "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5#i7dp1orvxz4h",
+      "published_at": "2026-12-15T18:47:31.880Z",
+      "source": "Cloudflare Statuspage API",
+      "channel": "official-status-page",
+      "meta": "Resolved / Minor / Resolved / This incident has been resolved."
+    },
+    {
+      "title": "Cloudflare Workers API Error",
+      "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5#aq86hubdvday",
+      "published_at": "2026-12-15T18:42:00.907Z",
+      "source": "Cloudflare Statuspage API",
+      "channel": "official-status-page",
+      "meta": "Monitoring / Minor / Resolved / API is recovering"
+    },
+    {
+      "title": "Cloudflare Workers API Error",
+      "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5#62vk2og5zuz1",
+      "published_at": "2026-12-15T18:34:23.270Z",
+      "source": "Cloudflare Statuspage API",
+      "channel": "official-status-page",
+      "meta": "Identified / Minor / Resolved / Cloudflare identified an increased errors when interacting with Workers API and Workers configuration in the dashboard. Customers might experience longer wait times on Workers endpoints, particularly when deploying a script. Workers that ar"
     },
     {
       "title": "AI Gateway Meta models returning 503 errors",
@@ -4106,7 +4138,7 @@
       "published_at": "2026-12-15T16:23:22.216Z",
       "source": "Cloudflare Statuspage API",
       "channel": "official-status-page",
-      "meta": "Investigating / Minor / Investigating / We are currently investigating an issue where requests to Meta models through AI Gateway unified billing are returning 503 errors. Our team is currently investigating this issue."
+      "meta": "Investigating / Minor / Resolved / We are currently investigating an issue where requests to Meta models through AI Gateway unified billing are returning 503 errors. Our team is currently investigating this issue."
     },
     {
       "title": "Network Performance Issues in Luoyang Beijiao, China",
@@ -4120,38 +4152,6 @@
       "title": "Network Performance Issues in Luoyang Beijiao, China",
       "url": "https://www.cloudflarestatus.com/incidents/7ylz2503s1lg#90w086wvoflb",
       "published_at": "2026-12-14T08:36:23.445Z",
-      "source": "Cloudflare Statuspage API",
-      "channel": "official-status-page",
-      "meta": "Monitoring / Minor / Resolved / A fix has been implemented and we are monitoring the results."
-    },
-    {
-      "title": "Network Performance Issues in Luoyang Beijiao, China",
-      "url": "https://www.cloudflarestatus.com/incidents/7ylz2503s1lg#ex05x7r2rs00",
-      "published_at": "2026-12-14T08:15:41.577Z",
-      "source": "Cloudflare Statuspage API",
-      "channel": "official-status-page",
-      "meta": "Identified / Minor / Resolved / Cloudflare has identified issues with network performance in Luoyang Beijiao, China. We are working to mitigate this problem. More updates to follow shortly."
-    },
-    {
-      "title": "Network Performance Issues in Paris, France",
-      "url": "https://www.cloudflarestatus.com/incidents/21nr44vfl9we#nz7i4h9rsre3",
-      "published_at": "2026-12-13T11:00:00.000Z",
-      "source": "Cloudflare Statuspage API",
-      "channel": "official-status-page",
-      "meta": "Resolved / Minor / Resolved / Cloudflare is aware that between 10:56 and 11:00 UTC, there were Network Performance issues in Paris, France (CDG) datacenter. Users may have seen an increase in HTTP errors. This has since been recovered."
-    },
-    {
-      "title": "Elevated R2 error rates in Eastern North America region",
-      "url": "https://www.cloudflarestatus.com/incidents/j1mkfnyzehvm#5np8nikvrszk",
-      "published_at": "2026-12-11T16:30:12.366Z",
-      "source": "Cloudflare Statuspage API",
-      "channel": "official-status-page",
-      "meta": "Resolved / Minor / Resolved / This incident has been resolved."
-    },
-    {
-      "title": "Elevated R2 error rates in Eastern North America region",
-      "url": "https://www.cloudflarestatus.com/incidents/j1mkfnyzehvm#7hey2ms5qlco",
-      "published_at": "2026-12-11T16:23:23.091Z",
       "source": "Cloudflare Statuspage API",
       "channel": "official-status-page",
       "meta": "Monitoring / Minor / Resolved / A fix has been implemented and we are monitoring the results."
@@ -4170,11 +4170,11 @@
       "ok": true,
       "error": null,
       "item_count": 8,
-      "last_item_at": "2026-12-15T16:57:00.108364Z",
+      "last_item_at": "2026-12-16T03:10:33.331957Z",
       "freshness": "fresh",
       "age_minutes": 0,
-      "duration_ms": 281,
-      "fetched_at": "2026-12-15T16:57:00.108387Z",
+      "duration_ms": 280,
+      "fetched_at": "2026-12-16T03:10:33.331984Z",
       "cache_hit": false
     },
     {
@@ -4188,11 +4188,11 @@
       "ok": true,
       "error": null,
       "item_count": 72,
-      "last_item_at": "2026-12-15T11:57:00-05:00",
+      "last_item_at": "2026-12-15T22:10:33-05:00",
       "freshness": "fresh",
       "age_minutes": 0,
-      "duration_ms": 1645,
-      "fetched_at": "2026-12-15T16:57:01.753735Z",
+      "duration_ms": 2476,
+      "fetched_at": "2026-12-16T03:10:35.808551Z",
       "cache_hit": false
     },
     {
@@ -4206,17 +4206,17 @@
       "ok": true,
       "error": null,
       "item_count": 24,
-      "last_item_at": "2026-12-15T16:57:01.753962Z",
+      "last_item_at": "2026-12-16T03:10:35.808811Z",
       "freshness": "fresh",
       "age_minutes": 0,
-      "duration_ms": 436,
-      "fetched_at": "2026-12-15T16:57:02.190696Z",
+      "duration_ms": 172,
+      "fetched_at": "2026-12-16T03:10:35.981060Z",
       "cache_hit": false
     }
   ],
   "source_transparency": {
     "schema_version": 1,
-    "generated_at": "2026-12-15T16:57:02.191873Z",
+    "generated_at": "2026-12-16T03:10:35.982501Z",
     "overview": {
       "confidence_score": 97.8,
       "confidence_tier": "high",
@@ -4238,7 +4238,7 @@
     },
     "decision": {
       "health": "ok",
-      "severity_key": "degraded",
+      "severity_key": "stable",
       "explanation": "All configured sources are healthy and recently refreshed."
     },
     "sources": [
@@ -4253,9 +4253,9 @@
         "latest": {
           "ok": true,
           "freshness": "fresh",
-          "duration_ms": 281,
+          "duration_ms": 280,
           "cache_hit": false,
-          "at": "2026-12-15T16:56:59Z"
+          "at": "2026-12-16T03:10:33Z"
         },
         "metrics_24h": {
           "runs": 3,
@@ -4264,19 +4264,19 @@
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 693.7
+          "avg_duration_ms": 711.0
         },
         "metrics_7d": {
-          "runs": 23,
-          "ok": 22,
+          "runs": 22,
+          "ok": 21,
           "stale": 1,
-          "success_rate": 95.7,
-          "stale_rate": 4.3,
+          "success_rate": 95.5,
+          "stale_rate": 4.5,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 1463.4
+          "avg_duration_ms": 1517.4
         },
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-15T16:56:59Z",
+        "last_success_at": "2026-12-16T03:10:33Z",
         "last_failure_at": "2026-12-14T10:04:55Z"
       },
       {
@@ -4290,9 +4290,9 @@
         "latest": {
           "ok": true,
           "freshness": "fresh",
-          "duration_ms": 1645,
+          "duration_ms": 2476,
           "cache_hit": false,
-          "at": "2026-12-15T16:56:59Z"
+          "at": "2026-12-16T03:10:33Z"
         },
         "metrics_24h": {
           "runs": 3,
@@ -4301,19 +4301,19 @@
           "success_rate": 66.7,
           "stale_rate": 33.3,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 1135.3
+          "avg_duration_ms": 1383.3
         },
         "metrics_7d": {
-          "runs": 23,
-          "ok": 22,
+          "runs": 22,
+          "ok": 21,
           "stale": 1,
-          "success_rate": 95.7,
-          "stale_rate": 4.3,
+          "success_rate": 95.5,
+          "stale_rate": 4.5,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 1764.5
+          "avg_duration_ms": 1731.9
         },
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-15T16:56:59Z",
+        "last_success_at": "2026-12-16T03:10:33Z",
         "last_failure_at": "2026-12-15T07:35:52Z"
       },
       {
@@ -4327,9 +4327,9 @@
         "latest": {
           "ok": true,
           "freshness": "fresh",
-          "duration_ms": 436,
+          "duration_ms": 172,
           "cache_hit": false,
-          "at": "2026-12-15T16:56:59Z"
+          "at": "2026-12-16T03:10:33Z"
         },
         "metrics_24h": {
           "runs": 3,
@@ -4338,43 +4338,52 @@
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 376.7
+          "avg_duration_ms": 356.0
         },
         "metrics_7d": {
-          "runs": 23,
-          "ok": 23,
+          "runs": 22,
+          "ok": 22,
           "stale": 0,
           "success_rate": 100.0,
           "stale_rate": 0.0,
           "cache_hit_rate": 0.0,
-          "avg_duration_ms": 378.2
+          "avg_duration_ms": 366.8
         },
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-15T16:56:59Z",
+        "last_success_at": "2026-12-16T03:10:33Z",
         "last_failure_at": null
       }
     ]
   },
   "changes": {
-    "generated_at": "2026-12-15T16:57:02.191873Z",
+    "generated_at": "2026-12-16T03:10:35.982501Z",
     "incidents": {
       "new": [
+        {
+          "id": "4522afe2fd479b67",
+          "title": "Cloudflare Workers API Error",
+          "started_at": "2026-12-15T18:34:23.270Z",
+          "duration": "13m",
+          "acknowledgement": "Minor / Resolved",
+          "url": "https://www.cloudflarestatus.com/"
+        }
+      ],
+      "updated": [
         {
           "id": "85be87fe935b83a5",
           "title": "AI Gateway Meta models returning 503 errors",
           "started_at": "2026-12-15T16:23:22.216Z",
-          "duration": "33m ongoing",
-          "acknowledgement": "Minor / Investigating",
+          "duration": "6h 59m",
+          "acknowledgement": "Minor / Resolved",
           "url": "https://www.cloudflarestatus.com/"
         }
       ],
-      "updated": [],
       "resolved": [
         {
-          "id": "7093d32c0031dee7",
-          "title": "Temporary Audit logs ingestion issues",
-          "started_at": "2026-12-09T21:58:34.416Z",
-          "duration": "0m",
+          "id": "619a7b03d215f23d",
+          "title": "SSL Certificate Provisioning Delays",
+          "started_at": "2026-12-10T11:53:04.238Z",
+          "duration": "4h 40m",
           "acknowledgement": "Minor / Resolved",
           "url": "https://www.cloudflarestatus.com/"
         }
@@ -4383,18 +4392,18 @@
     "reports": {
       "new": [
         {
-          "id": "2504ddde13ff530c",
-          "title": "AI Gateway Meta models returning 503 errors",
-          "url": "https://www.cloudflarestatus.com/incidents/v7x1svm4k0n6",
-          "published_at": "2026-12-15T16:23:22.216Z",
+          "id": "64e8f895c1291dc3",
+          "title": "Cloudflare Workers API Error",
+          "url": "https://www.cloudflarestatus.com/incidents/opouehn312z5",
+          "published_at": "2026-12-15T18:34:23.270Z",
           "source": "Cloudflare Statuspage API",
-          "meta": "Minor / Investigating"
+          "meta": "Minor / Resolved"
         }
       ]
     },
     "summary": {
       "new_incidents": 1,
-      "updated_incidents": 0,
+      "updated_incidents": 1,
       "resolved_incidents": 1,
       "new_reports": 1
     }
